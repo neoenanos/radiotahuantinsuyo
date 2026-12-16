@@ -72,11 +72,12 @@ jobs:
           sudo apt-get install -y \
             make \
             rename \
+            poppler-utils \
             texlive-luatex \
             texlive-latex-base \
             texlive-latex-recommended \
             texlive-latex-extra \
-            texlive-latex-utils \
+            texlive-extra-utils \
             texlive-humanities \
             texlive-fonts-recommended \
             texlive-plain-generic \

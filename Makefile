@@ -55,7 +55,7 @@ DATE_METADATA = --metadata=date:$(COMPILE_DATE)
 
 ARGS = $(TOC) $(MATH_FORMULAS) $(METADATA_ARGS) $(DATE_METADATA) $(FILTER_ARGS) $(DEBUG_ARGS)
 	
-PANDOC_COMMAND = pandoc --lua-filter=filters/verse-sections.lua
+PANDOC_COMMAND = pandoc --lua-filter=filters/indents.lua --lua-filter=filters/verse-sections.lua
 
 # Per-format options
 
@@ -99,7 +99,7 @@ RENAME_CHAPTERS = rename -f 's/ /_/g' chapters/*
 
 all:	book
 
-book:	split epub html pdf docx booklet
+book:	split epub html pdf docx booklet booklet-crops cover
 
 clean:
 	$(RMDIR_CMD) $(BUILD)
@@ -181,3 +181,5 @@ split:
 	@echo "Done."
 
 endif
+
+include extras.mk
